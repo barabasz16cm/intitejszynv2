@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mała niespodzianka!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f3; /* Delikatny różowy kolor tła */
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+        }
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 18px;
+            color: #555;
+        }
+        /* Stylizacja wideo */
+        video {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+        .btn-yes:hover {
+            transform: scale(1.1);
+        }
+        .btn-no {
+            background-color: #e0e0e0;
+            color: #555;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mam do Ciebie pewne pytanie...</h1>
+        
+        <video controls autoplay loop>
+            <source src="zaproszenie.mp4" type="video/mp4">
+            Twój przeglądarka nie obsługuje wideo.
+        </video>
+
+        <p>Co Ty na to?</p>
+
+        <div class="buttons">
+            <button class="btn-yes" onclick="alert('Wspaniale! Nie mogę się doczekać ❤️')">Zgadzam się!</button>
+            <button class="btn-no" id="noButton">Muszę pomyśleć...</button>
+        </div>
+    </div>
+
+    <script>
+        // Skrypt sprawiający, że przycisk "nie" ucieka przed myszką
+        const noButton = document.getElementById('noButton');
+        
+        noButton.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - this.clientWidth);
+            const y = Math.random() * (window.innerHeight - this.clientHeight);
+            
+            this.style.position = 'fixed';
+            this.style.left = `${x}px`;
+            this.style.top = `${y}px`;
+        });
+    </script>
+
+</body>
+</html>
